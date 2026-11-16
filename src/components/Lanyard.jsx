@@ -432,10 +432,14 @@ const paintPhoto = (ctx, image, x, y, width, height) => {
   ctx.clip();
   ctx.fillStyle = '#260044';
   ctx.fillRect(x, y, width, height);
-  const scale = Math.min(width / image.width, height / image.height);
+  const scale = Math.max(width / image.width, height / image.height);
   const drawWidth = image.width * scale;
   const drawHeight = image.height * scale;
-  ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+  const focusX = 0.5;
+  const focusY = 0.28;
+  const drawX = Math.min(x, Math.max(x + width - drawWidth, x + width / 2 - drawWidth * focusX));
+  const drawY = Math.min(y, Math.max(y + height - drawHeight, y + height / 2 - drawHeight * focusY));
+  ctx.drawImage(image, drawX, drawY, drawWidth, drawHeight);
   ctx.restore();
 };
 
