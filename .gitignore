@@ -16,10 +16,19 @@ artifacts/
 coverage/
 .vite/
 .cache/
+.turbo/
+.eslintcache
 *.tsbuildinfo
 *.local
+
+# Environment variables and local secrets
 .env*
 !.env.example
+.npmrc
+*.pem
+*.key
+credentials*.json
+service-account*.json
 
 # Editor directories and files
 .vscode/*
